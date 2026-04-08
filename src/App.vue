@@ -47,6 +47,32 @@ function showToast(msg: string) {
   toastTimeout = setTimeout(() => { toastVisible.value = false }, 1500)
 }
 
+// Evolution announcement
+const showEvolution = ref(false)
+const evolutionText = ref('')
+
+const STAGE_NAMES: Record<string, string> = {
+  baby: 'Baby', child: 'Child', teen: 'Teen', adult: 'Adult',
+}
+
+const FORM_NAMES: Record<string, string> = {
+  teenA: 'Spark Form', teenB: 'Guard Form', teenC: 'Mystic Form',
+  sunblob: 'Sunblob', dreamblob: 'Dreamblob', megablob: 'Megablob',
+  grimblob: 'Grimblob', zenblob: 'Zenblob', glitchblob: 'Glitchblob',
+}
+
+watch(() => gameLoop.lastEvolution.value, (evo) => {
+  if (!evo) return
+  const stageName = STAGE_NAMES[evo.stage] || evo.stage
+  const formName = evo.form ? FORM_NAMES[evo.form] : null
+  evolutionText.value = formName
+    ? `Evolved to ${stageName} — ${formName}!`
+    : `Evolved to ${stageName}!`
+  showEvolution.value = true
+  setTimeout(() => { showEvolution.value = false }, 4000)
+  gameLoop.lastEvolution.value = null
+})
+
 // Mini-game eligibility
 const canPlayMiniGame = computed(() => {
   return store.gameStarted
@@ -282,6 +308,15 @@ function handleEchoComplete(rounds: number) {
       <!-- Action feedback toast -->
       <Transition name="toast">
         <div v-if="toastVisible" class="action-toast">{{ toastMessage }}</div>
+      </Transition>
+
+      <!-- Evolution announcement -->
+      <Transition name="evolve">
+        <div v-if="showEvolution" class="evolution-banner">
+          <span class="evo-sparkle">✨</span>
+          {{ evolutionText }}
+          <span class="evo-sparkle">✨</span>
+        </div>
       </Transition>
 
       <ActionBar
@@ -563,4 +598,31 @@ html {
 .toast-leave-active { transition: all 0.4s ease; }
 .toast-enter-from { opacity: 0; transform: translate(-50%, -40%); }
 .toast-leave-to { opacity: 0; transform: translate(-50%, -60%); }
+
+.evolution-banner {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.9), rgba(255, 140, 0, 0.9));
+  color: #1a1a2e;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 60;
+  white-space: nowrap;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  pointer-events: none;
+}
+
+.evo-sparkle {
+  font-size: 18px;
+}
+
+.evolve-enter-active { transition: all 0.4s ease; }
+.evolve-leave-active { transition: all 0.8s ease; }
+.evolve-enter-from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+.evolve-leave-to { opacity: 0; transform: translate(-50%, -60%) scale(1.1); }
 </style>

@@ -19,6 +19,7 @@ export function useGameLoop() {
   const sound = useSound()
 
   const isRunning = ref(false)
+  const lastEvolution = ref<{ stage: LifeStage; form: string | null } | null>(null)
   let intervalId: ReturnType<typeof setInterval> | null = null
 
   function tick() {
@@ -33,6 +34,7 @@ export function useGameLoop() {
       const evolved = evolution.checkStageTransition()
       if (evolved) {
         sound.playSound('hatch')
+        lastEvolution.value = { stage: store.game.stage, form: null }
       }
       saveSystem.save()
       return
@@ -66,6 +68,10 @@ export function useGameLoop() {
     const evolved = evolution.checkStageTransition()
     if (evolved) {
       sound.playSound('evolve')
+      lastEvolution.value = {
+        stage: store.game.stage,
+        form: store.game.adultForm || store.game.teenForm || null,
+      }
     }
 
     // 8. Check achievements
@@ -99,6 +105,7 @@ export function useGameLoop() {
     stop,
     tick,
     isRunning,
+    lastEvolution,
     stats,
     evolution,
     dayNight,
