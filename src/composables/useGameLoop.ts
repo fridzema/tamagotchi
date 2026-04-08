@@ -20,6 +20,7 @@ export function useGameLoop() {
 
   const isRunning = ref(false)
   const lastEvolution = ref<{ stage: LifeStage; form: string | null } | null>(null)
+  const lastSicknessAlert = ref(false)
   let intervalId: ReturnType<typeof setInterval> | null = null
 
   function tick() {
@@ -47,7 +48,12 @@ export function useGameLoop() {
     stats.checkPoop()
 
     // 3. Check sickness
+    const wasSick = store.game.isSick
     stats.checkSickness()
+    if (!wasSick && store.game.isSick) {
+      sound.playSound('sick')
+      lastSicknessAlert.value = true
+    }
 
     // 4. Check death
     if (stats.isDead.value) {
@@ -106,6 +112,7 @@ export function useGameLoop() {
     tick,
     isRunning,
     lastEvolution,
+    lastSicknessAlert,
     stats,
     evolution,
     dayNight,

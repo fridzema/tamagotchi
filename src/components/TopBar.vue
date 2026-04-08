@@ -8,6 +8,7 @@ const props = defineProps<{
   coins: number
   muted: boolean
   petName: string
+  isSick: boolean
 }>()
 
 const emit = defineEmits<{
@@ -49,6 +50,7 @@ function barClass(value: number): string {
   <div class="top-bar">
     <div class="top-row">
       <span class="pet-name">{{ petName }}</span>
+      <span v-if="isSick" class="sick-badge">🤒 SICK</span>
       <span class="clock">{{ clock }}</span>
       <div class="top-actions">
         <button class="icon-btn" @click="emit('showAchievements')" title="Achievements">🏆</button>
@@ -92,6 +94,18 @@ function barClass(value: number): string {
 .pet-name {
   font-weight: bold;
   color: #FFD700;
+}
+
+.sick-badge {
+  font-size: 11px;
+  color: #FF4D6D;
+  font-weight: bold;
+  animation: sick-pulse 1s ease-in-out infinite;
+}
+
+@keyframes sick-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }
 
 .clock {

@@ -73,6 +73,13 @@ watch(() => gameLoop.lastEvolution.value, (evo) => {
   gameLoop.lastEvolution.value = null
 })
 
+// Sickness alert
+watch(() => gameLoop.lastSicknessAlert.value, (alert) => {
+  if (!alert) return
+  showToast('Your pet is sick! Buy medicine!')
+  gameLoop.lastSicknessAlert.value = false
+})
+
 // Mini-game eligibility
 const canPlayMiniGame = computed(() => {
   return store.gameStarted
@@ -288,6 +295,7 @@ function handleEchoComplete(rounds: number) {
         :coins="store.game.coins"
         :muted="gameLoop.sound.muted.value"
         :pet-name="store.game.petName"
+        :is-sick="store.game.isSick"
         @toggle-mute="gameLoop.sound.toggleMute"
         @show-achievements="showAchievements = true"
       />
