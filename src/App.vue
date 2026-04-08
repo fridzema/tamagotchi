@@ -94,13 +94,15 @@ function handleFeed() {
     return item?.category === ItemCategory.Food
   })
   if (foodItem) {
-    shop.useItem(foodItem.itemId)
-    gameLoop.sound.playSound('feed')
-  } else {
-    // Small default feed (foraging)
-    gameLoop.stats.feed(10)
-    gameLoop.sound.playSound('feed')
+    const used = shop.useItem(foodItem.itemId)
+    if (used) {
+      gameLoop.sound.playSound('feed')
+      return
+    }
   }
+  // Small default feed (foraging)
+  gameLoop.stats.feed(10)
+  gameLoop.sound.playSound('feed')
 }
 
 function handlePlay() {
