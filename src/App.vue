@@ -213,12 +213,24 @@ function handleBuy(itemId: string) {
 function handleUseItem(itemId: string) {
   const item = SHOP_ITEMS.find(i => i.id === itemId)
   if (!item) return
+  const wasSick = store.game.isSick
   const success = shop.useItem(itemId)
   if (success) {
-    if (item.category === ItemCategory.Food) gameLoop.sound.playSound('feed')
-    else if (item.category === ItemCategory.Toy) gameLoop.sound.playSound('play')
-    else if (item.category === ItemCategory.Medicine) gameLoop.sound.playSound('clean')
-    else if (item.category === ItemCategory.Hygiene) gameLoop.sound.playSound('clean')
+    if (item.category === ItemCategory.Food) {
+      showToast(`Used ${item.name}!`)
+      gameLoop.sound.playSound('feed')
+    } else if (item.category === ItemCategory.Toy) {
+      showToast(`Played with ${item.name}!`)
+      gameLoop.sound.playSound('play')
+    } else if (item.category === ItemCategory.Medicine) {
+      showToast(wasSick ? `Cured! Used ${item.name}` : `Used ${item.name}!`)
+      gameLoop.sound.playSound('clean')
+    } else if (item.category === ItemCategory.Hygiene) {
+      showToast(`Used ${item.name}!`)
+      gameLoop.sound.playSound('clean')
+    }
+  } else {
+    showToast('On cooldown!')
   }
 }
 
