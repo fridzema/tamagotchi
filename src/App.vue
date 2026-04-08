@@ -255,7 +255,7 @@ function handleSnackRainComplete(score: number) {
   if (score > store.game.highScores.snackRain) {
     store.game.highScores.snackRain = score
   }
-  activeMiniGame.value = null
+  // Don't destroy component — let player see the game over screen and click Done
 }
 
 function handleEchoComplete(rounds: number) {
@@ -267,7 +267,7 @@ function handleEchoComplete(rounds: number) {
   if (rounds > store.game.highScores.echo) {
     store.game.highScores.echo = rounds
   }
-  activeMiniGame.value = null
+  // Don't destroy component — let player see the game over screen and click Done
 }
 </script>
 
