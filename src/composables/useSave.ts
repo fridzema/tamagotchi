@@ -1,6 +1,8 @@
 // src/composables/useSave.ts
 import { useGameStore, createInitialState } from '@/stores/game'
 import type { GameState, PersistentState } from '@/types/game'
+import { LifeStage } from '@/types/game'
+import { STAGE_DURATIONS, STAGE_ORDER, determineTeenForm, determineAdultForm } from '@/data/evolution'
 
 const SAVE_KEY = 'tamagotchi-save'
 const PERSISTENT_KEY = 'tamagotchi-persistent'
@@ -89,7 +91,62 @@ export function useSave() {
       store.game.poopCount += poopsToAdd
     }
 
+    // Process stage transitions that would have occurred offline
+    applyOfflineEvolution(now)
+
     store.game.lastTickAt = now
+  }
+
+  function applyOfflineEvolution(now: number) {
+    // Walk through stage transitions that elapsed while offline
+    let stage = store.game.stage
+    if (stage === LifeStage.Adult) return
+
+    let stageStart = store.game.stageStartedAt
+
+    while (stage !== LifeStage.Adult) {
+      const duration = STAGE_DURATIONS[stage]
+      const elapsedMin = (now - stageStart) / 60000
+
+      if (elapsedMin < duration) break
+
+      const stageIdx = STAGE_ORDER.indexOf(stage)
+      const nextStage = STAGE_ORDER[stageIdx + 1]
+
+      // Determine forms at transition points using current stat averages
+      if (stage === LifeStage.Child) {
+        store.game.teenForm = determineTeenForm(store.game.stageAverages)
+      }
+      if (stage === LifeStage.Teen && store.game.teenForm) {
+        store.game.adultForm = determineAdultForm(
+          store.game.teenForm,
+          store.game.stageAverages,
+          store.game.nearDeathCount,
+        )
+        if (
+          store.game.adultForm &&
+          !store.persistent.discoveredForms.includes(store.game.adultForm)
+        ) {
+          store.persistent.discoveredForms.push(store.game.adultForm)
+        }
+      }
+
+      // Advance stage, set stageStart to when this stage would have begun
+      stageStart = stageStart + duration * 60000
+      stage = nextStage
+
+      // Reset averages for new stage (use current decayed stats)
+      store.game.stageAverages = {
+        hunger: store.game.stats.hunger,
+        happiness: store.game.stats.happiness,
+        energy: store.game.stats.energy,
+        hygiene: store.game.stats.hygiene,
+        sampleCount: 1,
+      }
+    }
+
+    store.game.stage = stage
+    store.game.stageStartedAt = stageStart
   }
 
   function wipeSave() {
