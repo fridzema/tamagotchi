@@ -137,6 +137,9 @@ function endGame() {
 }
 
 function handleKeyDown(e: KeyboardEvent) {
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd'].includes(e.key)) {
+    e.preventDefault()
+  }
   keysDown.add(e.key)
 }
 
