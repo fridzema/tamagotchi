@@ -165,7 +165,7 @@ function handleMiniGameSelect() {
 
 function startMiniGame(game: 'snackRain' | 'echo') {
   showMiniGameSelect.value = false
-  store.game.stats.energy -= 5
+  store.game.stats.energy = Math.max(0, store.game.stats.energy - 5)
   activeMiniGame.value = game
 }
 
