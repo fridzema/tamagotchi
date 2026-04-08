@@ -1,5 +1,6 @@
 <!-- src/components/InventoryOverlay.vue -->
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
 import { SHOP_ITEMS, TOY_COOLDOWN_MS } from '@/data/shopItems'
 import { ItemCategory, type InventorySlot } from '@/types/game'
 
@@ -14,6 +15,18 @@ const emit = defineEmits<{
   close: []
 }>()
 
+// Reactive tick to force cooldown re-evaluation every second
+const now = ref(Date.now())
+let tickInterval: ReturnType<typeof setInterval> | null = null
+
+onMounted(() => {
+  tickInterval = setInterval(() => { now.value = Date.now() }, 1000)
+})
+
+onUnmounted(() => {
+  if (tickInterval) clearInterval(tickInterval)
+})
+
 function getItemDef(itemId: string) {
   return SHOP_ITEMS.find(i => i.id === itemId)
 }
@@ -22,15 +35,16 @@ function isOnCooldown(slot: InventorySlot): boolean {
   const item = getItemDef(slot.itemId)
   if (item?.category !== ItemCategory.Toy) return false
   if (!slot.lastUsedAt) return false
-  return Date.now() - slot.lastUsedAt < TOY_COOLDOWN_MS
+  return now.value - slot.lastUsedAt < TOY_COOLDOWN_MS
 }
 
 function cooldownRemaining(slot: InventorySlot): string {
   if (!slot.lastUsedAt) return ''
-  const remaining = TOY_COOLDOWN_MS - (Date.now() - slot.lastUsedAt)
+  const remaining = TOY_COOLDOWN_MS - (now.value - slot.lastUsedAt)
   if (remaining <= 0) return ''
-  const mins = Math.ceil(remaining / 60000)
-  return `${mins}m`
+  const mins = Math.floor(remaining / 60000)
+  const secs = Math.floor((remaining % 60000) / 1000)
+  return `${mins}:${secs.toString().padStart(2, '0')}`
 }
 </script>
 
