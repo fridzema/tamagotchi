@@ -161,9 +161,19 @@ function handleCleanPoop() {
 
 // Shop
 function handleBuy(itemId: string) {
+  const item = SHOP_ITEMS.find(i => i.id === itemId)
+  if (!item) return
+
   const success = shop.buyItem(itemId)
   if (success) {
+    showToast(`Bought ${item.name}!`)
     gameLoop.sound.playSound('catch')
+  } else if (store.game.coins < item.price) {
+    showToast('Not enough coins!')
+  } else if (item.category === ItemCategory.Cosmetic && store.game.inventory.some(s => s.itemId === itemId)) {
+    showToast('Already owned!')
+  } else {
+    showToast('Inventory full!')
   }
 }
 
