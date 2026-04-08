@@ -1,14 +1,20 @@
 // src/composables/useAchievements.ts
+import { ref } from 'vue'
 import { useGameStore } from '@/stores/game'
 import { LifeStage, AdultForm } from '@/types/game'
-import { COSMETIC_IDS } from '@/data/achievements'
+import { ACHIEVEMENTS, COSMETIC_IDS } from '@/data/achievements'
 
 export function useAchievements() {
   const store = useGameStore()
+  const lastUnlocked = ref<string | null>(null)
 
   function award(id: string) {
     if (!store.game.achievements.includes(id)) {
       store.game.achievements.push(id)
+      const def = ACHIEVEMENTS.find(a => a.id === id)
+      if (def) {
+        lastUnlocked.value = def.name
+      }
     }
   }
 
@@ -72,5 +78,6 @@ export function useAchievements() {
 
   return {
     checkAchievements,
+    lastUnlocked,
   }
 }

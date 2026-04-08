@@ -82,6 +82,13 @@ watch(() => gameLoop.lastSicknessAlert.value, (alert) => {
   gameLoop.lastSicknessAlert.value = false
 })
 
+// Achievement unlock notification
+watch(() => gameLoop.achievements.lastUnlocked.value, (name) => {
+  if (!name) return
+  showToast(`🏆 Achievement: ${name}!`)
+  gameLoop.achievements.lastUnlocked.value = null
+})
+
 // Mini-game eligibility
 const canPlayMiniGame = computed(() => {
   return store.gameStarted
