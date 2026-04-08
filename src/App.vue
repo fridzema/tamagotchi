@@ -7,6 +7,7 @@ import { useSave } from './composables/useSave'
 import { useShop } from './composables/useShop'
 import { LifeStage, ItemCategory } from './types/game'
 import { SHOP_ITEMS } from './data/shopItems'
+import { COSMETIC_IDS } from './data/achievements'
 
 import TopBar from './components/TopBar.vue'
 import PetDisplay from './components/PetDisplay.vue'
@@ -290,6 +291,7 @@ function handleEchoComplete(rounds: number) {
       <ShopOverlay
         v-if="showShop"
         :coins="store.game.coins"
+        :owned-cosmetics="store.game.inventory.filter(s => COSMETIC_IDS.includes(s.itemId)).map(s => s.itemId)"
         @buy="handleBuy"
         @close="showShop = false"
         @show-inventory="showShop = false; showInventory = true"

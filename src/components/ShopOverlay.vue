@@ -6,6 +6,7 @@ import { ItemCategory } from '@/types/game'
 
 const props = defineProps<{
   coins: number
+  ownedCosmetics: string[]
 }>()
 
 const emit = defineEmits<{
@@ -56,11 +57,19 @@ const filteredItems = computed(() =>
           v-for="item in filteredItems"
           :key="item.id"
           class="item-card"
-          :class="{ unaffordable: coins < item.price }"
+          :class="{ unaffordable: coins < item.price && !ownedCosmetics.includes(item.id) }"
         >
           <div class="item-name">{{ item.name }}</div>
           <div class="item-desc">{{ item.description }}</div>
           <button
+            v-if="ownedCosmetics.includes(item.id)"
+            class="buy-btn owned"
+            disabled
+          >
+            Owned
+          </button>
+          <button
+            v-else
             class="buy-btn"
             :disabled="coins < item.price"
             @click="emit('buy', item.id)"
@@ -207,5 +216,13 @@ const filteredItems = computed(() =>
 .buy-btn:disabled {
   opacity: 0.3;
   cursor: not-allowed;
+}
+
+.buy-btn.owned {
+  background: rgba(100, 200, 100, 0.15);
+  border-color: rgba(100, 200, 100, 0.4);
+  color: #6BCB77;
+  opacity: 0.8;
+  cursor: default;
 }
 </style>

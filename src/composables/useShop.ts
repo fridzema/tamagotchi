@@ -17,6 +17,11 @@ export function useShop() {
     if (!item) return false
     if (store.game.coins < item.price) return false
 
+    // Prevent buying cosmetics you already own
+    if (item.category === ItemCategory.Cosmetic) {
+      if (store.game.inventory.some(s => s.itemId === itemId)) return false
+    }
+
     // Check inventory capacity
     const existingSlot = store.game.inventory.find(s => s.itemId === itemId)
     if (!existingSlot && store.game.inventory.length >= MAX_INVENTORY_SLOTS) {
