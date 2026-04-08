@@ -69,8 +69,8 @@ describe('useSave', () => {
     applyOfflineTime()
 
     const store = useGameStore()
-    // 10 minutes * 2/min = 20 decay
-    expect(store.game.stats.hunger).toBe(60)
+    // 10 minutes * 2/min = 20 decay (use toBeCloseTo for timing precision)
+    expect(store.game.stats.hunger).toBeCloseTo(60, 0)
   })
 
   it('kills pet if offline decay would reduce health to 0', () => {
