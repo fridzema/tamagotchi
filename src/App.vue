@@ -476,17 +476,7 @@ body {
   }
 }
 
-@media (min-height: 700px) {
-  .pet-display {
-    height: 360px;
-  }
-}
 
-@media (max-height: 600px) {
-  .pet-display {
-    height: 250px;
-  }
-}
 
 /* Prevent text selection on buttons during gameplay */
 button {

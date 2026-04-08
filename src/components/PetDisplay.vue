@@ -99,7 +99,8 @@ const stageLabel = computed(() => {
 <style scoped>
 .pet-display {
   position: relative;
-  height: 320px;
+  flex: 1;
+  min-height: 250px;
   display: flex;
   align-items: center;
   justify-content: center;
