@@ -127,6 +127,7 @@ export function usePetStats() {
     if (curesSickness) {
       store.game.isSick = false
       store.game.sickSince = null
+      criticalSince = null // Reset so sickness doesn't immediately recur
     }
   }
 
