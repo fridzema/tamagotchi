@@ -34,6 +34,8 @@ const activeMiniGame = ref<'snackRain' | 'echo' | null>(null)
 const showNameInput = ref(false)
 const petNameInput = ref('')
 const showTutorial = ref(false)
+const showOfflineSummary = ref(false)
+const offlineSummaryText = ref('')
 
 // Action feedback toast
 const toastMessage = ref('')
@@ -94,13 +96,26 @@ const canPlayMiniGame = computed(() => {
 onMounted(() => {
   const loaded = saveSystem.load()
   if (loaded) {
-    saveSystem.applyOfflineTime()
+    const summary = saveSystem.applyOfflineTime()
     // Check if pet died while offline
     if (store.game.stats.health <= 0) {
       store.isAlive = false
       return
     }
     gameLoop.start()
+    // Show offline summary for significant absences
+    if (summary) {
+      const mins = Math.floor(summary.elapsedMinutes)
+      const timeStr = mins >= 60
+        ? `${Math.floor(mins / 60)}h ${mins % 60}m`
+        : `${mins}m`
+      let text = `You were away for ${timeStr}.`
+      if (summary.poopsAdded > 0) text += ` 💩 x${summary.poopsAdded} appeared.`
+      if (summary.stageChanged) text += ` Your pet evolved!`
+      offlineSummaryText.value = text
+      showOfflineSummary.value = true
+      setTimeout(() => { showOfflineSummary.value = false }, 5000)
+    }
   } else {
     // Check for persistent state
     const persistent = saveSystem.loadPersistentOnly()
@@ -336,6 +351,13 @@ function handleEchoComplete(rounds: number) {
           <span class="evo-sparkle">✨</span>
           {{ evolutionText }}
           <span class="evo-sparkle">✨</span>
+        </div>
+      </Transition>
+
+      <!-- Offline summary -->
+      <Transition name="toast">
+        <div v-if="showOfflineSummary" class="offline-summary" @click="showOfflineSummary = false">
+          {{ offlineSummaryText }}
         </div>
       </Transition>
 
@@ -645,4 +667,22 @@ html {
 .evolve-leave-active { transition: all 0.8s ease; }
 .evolve-enter-from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
 .evolve-leave-to { opacity: 0; transform: translate(-50%, -60%) scale(1.1); }
+
+.offline-summary {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(22, 33, 62, 0.92);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #ccc;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  z-index: 55;
+  text-align: center;
+  max-width: 85%;
+  line-height: 1.5;
+  cursor: pointer;
+}
 </style>

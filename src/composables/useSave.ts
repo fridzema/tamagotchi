@@ -4,6 +4,14 @@ import type { GameState, PersistentState } from '@/types/game'
 import { LifeStage } from '@/types/game'
 import { STAGE_DURATIONS, STAGE_ORDER, determineTeenForm, determineAdultForm } from '@/data/evolution'
 
+export interface OfflineSummary {
+  elapsedMinutes: number
+  poopsAdded: number
+  stageChanged: boolean
+  previousStage: LifeStage
+  currentStage: LifeStage
+}
+
 const SAVE_KEY = 'tamagotchi-save'
 const PERSISTENT_KEY = 'tamagotchi-persistent'
 
@@ -58,12 +66,13 @@ export function useSave() {
     }
   }
 
-  function applyOfflineTime() {
+  function applyOfflineTime(): OfflineSummary | null {
     const now = Date.now()
     const elapsed = (now - store.game.lastTickAt) / 1000 // seconds
-    if (elapsed <= 0) return
+    if (elapsed <= 0) return null
 
     const minutes = elapsed / 60
+    const previousStage = store.game.stage
     const stats = store.game.stats
     const wasSleeping = store.game.isSleeping
     const sleepMul = wasSleeping ? 0.25 : 1
@@ -95,6 +104,16 @@ export function useSave() {
     applyOfflineEvolution(now)
 
     store.game.lastTickAt = now
+
+    if (minutes < 1) return null
+
+    return {
+      elapsedMinutes: minutes,
+      poopsAdded: poopsToAdd,
+      stageChanged: store.game.stage !== previousStage,
+      previousStage,
+      currentStage: store.game.stage,
+    }
   }
 
   function applyOfflineEvolution(now: number) {
