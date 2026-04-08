@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { useGameStore } from '@/stores/game'
 import { Mood, LifeStage } from '@/types/game'
 
+let wasNearDeath = false
+let criticalSince: number | null = null
+
 const DECAY_RATES = {
   hunger: 2,
   happiness: 1.5,
@@ -62,9 +65,14 @@ export function usePetStats() {
       stats.health = clamp(stats.health - sickRate * minutes)
     }
 
-    // Track near-death
+    // Track near-death (only count distinct episodes)
     if (stats.health < 10 && stats.health > 0) {
-      store.game.nearDeathCount++
+      if (!wasNearDeath) {
+        store.game.nearDeathCount++
+        wasNearDeath = true
+      }
+    } else {
+      wasNearDeath = false
     }
   }
 
@@ -82,9 +90,16 @@ export function usePetStats() {
     const stats = store.game.stats
     const criticalCount = [stats.hunger, stats.happiness, stats.energy, stats.hygiene]
       .filter(s => s < SICKNESS_CHECK_THRESHOLD).length
-    if (criticalCount >= 2 && Math.random() < SICKNESS_PROBABILITY) {
-      store.game.isSick = true
-      store.game.sickSince = Date.now()
+
+    if (criticalCount >= 2) {
+      if (!criticalSince) {
+        criticalSince = Date.now()
+      } else if (Date.now() - criticalSince >= 5 * 60 * 1000 && Math.random() < SICKNESS_PROBABILITY) {
+        store.game.isSick = true
+        store.game.sickSince = Date.now()
+      }
+    } else {
+      criticalSince = null
     }
   }
 

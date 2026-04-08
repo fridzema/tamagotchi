@@ -56,6 +56,7 @@ export function useGameLoop() {
     }
 
     // 5. Day/night auto-sleep
+    dayNight.tick()
     dayNight.checkAutoSleep()
 
     // 6. Record stat sample for evolution

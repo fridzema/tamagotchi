@@ -1,6 +1,6 @@
 <!-- src/components/TopBar.vue -->
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import type { PetStats } from '@/types/game'
 
 const props = defineProps<{
@@ -15,9 +15,19 @@ const emit = defineEmits<{
   showAchievements: []
 }>()
 
-const clock = computed(() => {
-  const now = new Date()
-  return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+function formatTime() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+const clock = ref(formatTime())
+let clockInterval: ReturnType<typeof setInterval> | null = null
+
+onMounted(() => {
+  clockInterval = setInterval(() => { clock.value = formatTime() }, 10000)
+})
+
+onUnmounted(() => {
+  if (clockInterval) clearInterval(clockInterval)
 })
 
 const statList = computed(() => [

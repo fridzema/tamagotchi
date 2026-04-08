@@ -1,5 +1,5 @@
 // src/composables/useDayNight.ts
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useGameStore } from '@/stores/game'
 
 export type TimeOfDay = 'day' | 'dawn' | 'dusk' | 'night'
@@ -9,13 +9,19 @@ const DUSK_START = 21.5 // 9:30pm
 const NIGHT_START = 22 // 10pm
 const DAWN_START = 5.5 // 5:30am
 
+function getCurrentHour(): number {
+  const now = new Date()
+  return now.getHours() + now.getMinutes() / 60
+}
+
+const currentHour = ref(getCurrentHour())
+
 export function useDayNight() {
   const store = useGameStore()
 
-  const currentHour = computed(() => {
-    const now = new Date()
-    return now.getHours() + now.getMinutes() / 60
-  })
+  function tick() {
+    currentHour.value = getCurrentHour()
+  }
 
   const timeOfDay = computed<TimeOfDay>(() => {
     const h = currentHour.value
@@ -54,5 +60,6 @@ export function useDayNight() {
     isNight,
     nightProgress,
     checkAutoSleep,
+    tick,
   }
 }

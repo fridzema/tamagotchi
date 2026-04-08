@@ -1,5 +1,5 @@
 // src/composables/useSave.ts
-import { useGameStore } from '@/stores/game'
+import { useGameStore, createInitialState } from '@/stores/game'
 import type { GameState, PersistentState } from '@/types/game'
 
 const SAVE_KEY = 'tamagotchi-save'
@@ -37,7 +37,9 @@ export function useSave() {
         ? JSON.parse(persistentRaw) as PersistentState
         : parsed.persistent
 
-      store.loadState(parsed.game, persistent)
+      const defaults = createInitialState()
+      const merged = { ...defaults, ...parsed.game }
+      store.loadState(merged, persistent)
       return true
     } catch {
       return false

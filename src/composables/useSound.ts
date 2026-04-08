@@ -2,6 +2,8 @@
 import { ref } from 'vue'
 import type { SoundName } from '@/types/game'
 
+const muted = ref(false)
+
 let audioCtx: AudioContext | null = null
 
 function getCtx(): AudioContext {
@@ -90,8 +92,6 @@ const SOUNDS: Record<SoundName, () => void> = {
 }
 
 export function useSound() {
-  const muted = ref(false)
-
   function playSound(name: SoundName) {
     if (muted.value) return
     try {

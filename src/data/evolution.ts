@@ -46,7 +46,6 @@ export function determineAdultForm(
       return hygiene >= 50 ? AdultForm.Megablob : AdultForm.Grimblob
     case TeenForm.C:
       if (nearDeathCount >= 2) return AdultForm.Glitchblob
-      if (range <= 20) return AdultForm.Zenblob
-      return nearDeathCount >= 2 ? AdultForm.Glitchblob : AdultForm.Zenblob
+      return AdultForm.Zenblob  // Balanced path default
   }
 }
