@@ -1,9 +1,10 @@
 <!-- src/components/PetDisplay.vue -->
 <script setup lang="ts">
+import { computed } from 'vue'
 import PetSprite from './PetSprite.vue'
 import { LifeStage, type TeenForm, type AdultForm, type Mood } from '@/types/game'
 
-defineProps<{
+const props = defineProps<{
   stage: LifeStage
   teenForm: TeenForm | null
   adultForm: AdultForm | null
@@ -18,6 +19,26 @@ defineProps<{
 defineEmits<{
   cleanPoop: []
 }>()
+
+const STAGE_LABELS: Record<string, string> = {
+  egg: 'Egg', baby: 'Baby', child: 'Child', teen: 'Teen', adult: 'Adult',
+}
+
+const FORM_LABELS: Record<string, string> = {
+  teenA: 'Spark', teenB: 'Guard', teenC: 'Mystic',
+  sunblob: 'Sunblob', dreamblob: 'Dreamblob', megablob: 'Megablob',
+  grimblob: 'Grimblob', zenblob: 'Zenblob', glitchblob: 'Glitchblob',
+}
+
+const stageLabel = computed(() => {
+  const base = STAGE_LABELS[props.stage] || props.stage
+  const form = props.adultForm
+    ? FORM_LABELS[props.adultForm]
+    : props.teenForm
+      ? FORM_LABELS[props.teenForm]
+      : null
+  return form ? `${base} · ${form}` : base
+})
 </script>
 
 <template>
@@ -64,6 +85,9 @@ defineEmits<{
         :style="{ left: (15 + i * 15) + '%' }"
       >💩</span>
     </div>
+
+    <!-- Stage label -->
+    <div class="stage-label">{{ stageLabel }}</div>
 
     <!-- Mood text -->
     <div class="mood-label" v-if="stage !== 'egg'">
@@ -139,6 +163,15 @@ defineEmits<{
 @keyframes poop-wiggle {
   0%, 100% { transform: rotate(-5deg); }
   50% { transform: rotate(5deg); }
+}
+
+.stage-label {
+  position: absolute;
+  bottom: 55px;
+  left: 12px;
+  font-size: 11px;
+  color: rgba(255, 215, 0, 0.6);
+  font-weight: bold;
 }
 
 .mood-label {
