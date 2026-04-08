@@ -34,6 +34,18 @@ const showNameInput = ref(false)
 const petNameInput = ref('')
 const showTutorial = ref(false)
 
+// Action feedback toast
+const toastMessage = ref('')
+const toastVisible = ref(false)
+let toastTimeout: ReturnType<typeof setTimeout> | null = null
+
+function showToast(msg: string) {
+  toastMessage.value = msg
+  toastVisible.value = true
+  if (toastTimeout) clearTimeout(toastTimeout)
+  toastTimeout = setTimeout(() => { toastVisible.value = false }, 1500)
+}
+
 // Mini-game eligibility
 const canPlayMiniGame = computed(() => {
   return store.gameStarted
@@ -96,12 +108,15 @@ function handleFeed() {
   if (foodItem) {
     const used = shop.useItem(foodItem.itemId)
     if (used) {
+      const name = SHOP_ITEMS.find(i => i.id === foodItem.itemId)?.name
+      showToast(`Fed ${name}!`)
       gameLoop.sound.playSound('feed')
       return
     }
   }
   // Small default feed (foraging)
   gameLoop.stats.feed(10)
+  showToast('Foraged a snack!')
   gameLoop.sound.playSound('feed')
 }
 
@@ -113,22 +128,29 @@ function handlePlay() {
   if (toyItem) {
     const used = shop.useItem(toyItem.itemId)
     if (used) {
+      const name = SHOP_ITEMS.find(i => i.id === toyItem.itemId)?.name
+      showToast(`Played with ${name}!`)
       gameLoop.sound.playSound('play')
       return
     }
   }
   // Default small play
   gameLoop.stats.play(10)
+  showToast('Played a bit!')
   gameLoop.sound.playSound('play')
 }
 
 function handleClean() {
+  const hadPoop = store.game.poopCount > 0
   gameLoop.stats.clean()
+  showToast(hadPoop ? 'Cleaned up!' : 'Scrubbed clean!')
   gameLoop.sound.playSound('clean')
 }
 
 function handleSleep() {
+  const wasSleeping = store.game.isSleeping
   gameLoop.stats.toggleSleep()
+  showToast(wasSleeping ? 'Woke up!' : 'Going to sleep...')
   gameLoop.sound.playSound('sleep')
 }
 
@@ -245,6 +267,11 @@ function handleEchoComplete(rounds: number) {
         :night-progress="gameLoop.dayNight.nightProgress.value"
         @clean-poop="handleCleanPoop"
       />
+
+      <!-- Action feedback toast -->
+      <Transition name="toast">
+        <div v-if="toastVisible" class="action-toast">{{ toastMessage }}</div>
+      </Transition>
 
       <ActionBar
         :stage="store.game.stage"
@@ -503,4 +530,25 @@ html {
   margin-top: 8px;
   font-family: 'Courier New', monospace;
 }
+
+.action-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #FFD700;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 50;
+  white-space: nowrap;
+}
+
+.toast-enter-active { transition: all 0.2s ease; }
+.toast-leave-active { transition: all 0.4s ease; }
+.toast-enter-from { opacity: 0; transform: translate(-50%, -40%); }
+.toast-leave-to { opacity: 0; transform: translate(-50%, -60%); }
 </style>
