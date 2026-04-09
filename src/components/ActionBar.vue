@@ -87,23 +87,25 @@ defineEmits<{
 .action-bar {
   display: flex;
   justify-content: space-around;
-  padding: 10px 8px;
+  padding: 14px 16px;
   background: rgba(0, 0, 0, 0.4);
   border-top: 2px solid rgba(255, 255, 255, 0.1);
+  gap: 8px;
 }
 
 .action-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  padding: 8px 6px;
+  border-radius: 10px;
+  padding: 12px 10px;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-width: 52px;
+  min-width: 70px;
+  flex: 1;
   color: #eee;
 }
 
@@ -122,11 +124,11 @@ defineEmits<{
 }
 
 .btn-icon {
-  font-size: 20px;
+  font-size: 26px;
 }
 
 .btn-label {
-  font-size: 10px;
+  font-size: 12px;
   font-family: 'Courier New', monospace;
 }
 </style>

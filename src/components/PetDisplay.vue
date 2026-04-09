@@ -157,7 +157,7 @@ const stageLabel = computed(() => {
 .poop {
   position: absolute;
   bottom: 5px;
-  font-size: 22px;
+  font-size: 28px;
   animation: poop-wiggle 2s ease-in-out infinite;
 }
 
@@ -169,8 +169,8 @@ const stageLabel = computed(() => {
 .stage-label {
   position: absolute;
   bottom: 55px;
-  left: 12px;
-  font-size: 11px;
+  left: 16px;
+  font-size: 14px;
   color: rgba(255, 215, 0, 0.6);
   font-weight: bold;
 }
@@ -178,8 +178,8 @@ const stageLabel = computed(() => {
 .mood-label {
   position: absolute;
   bottom: 55px;
-  right: 12px;
-  font-size: 11px;
+  right: 16px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.6);
   text-transform: capitalize;
   font-style: italic;

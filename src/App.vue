@@ -464,7 +464,7 @@ body {
 
 #game {
   width: 100%;
-  max-width: 420px;
+  max-width: 800px;
   min-height: 100vh;
   background: #16213e;
   position: relative;
@@ -473,7 +473,7 @@ body {
   flex-direction: column;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 500px) {
   #game {
     max-width: 100%;
   }
@@ -508,7 +508,7 @@ html {
 }
 
 .name-content h1 {
-  font-size: 28px;
+  font-size: 36px;
   color: #FFD700;
   margin-bottom: 16px;
 }
@@ -523,12 +523,12 @@ html {
   background: rgba(255, 255, 255, 0.1);
   border: 2px solid rgba(255, 255, 255, 0.2);
   border-radius: 8px;
-  padding: 10px 16px;
-  font-size: 18px;
+  padding: 12px 20px;
+  font-size: 22px;
   color: #eee;
   font-family: 'Courier New', monospace;
   width: 100%;
-  max-width: 250px;
+  max-width: 320px;
   text-align: center;
   outline: none;
 }

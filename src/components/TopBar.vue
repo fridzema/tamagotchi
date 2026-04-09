@@ -78,7 +78,7 @@ function barClass(value: number): string {
 
 <style scoped>
 .top-bar {
-  padding: 8px 12px;
+  padding: 12px 20px;
   background: rgba(0, 0, 0, 0.3);
   border-bottom: 2px solid rgba(255, 255, 255, 0.1);
 }
@@ -87,8 +87,8 @@ function barClass(value: number): string {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
-  font-size: 13px;
+  margin-bottom: 8px;
+  font-size: 15px;
 }
 
 .pet-name {
@@ -146,14 +146,14 @@ function barClass(value: number): string {
 }
 
 .stat-icon {
-  font-size: 12px;
-  width: 20px;
+  font-size: 14px;
+  width: 24px;
   text-align: center;
 }
 
 .bar-bg {
   flex: 1;
-  height: 10px;
+  height: 14px;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 5px;
   overflow: hidden;
@@ -174,8 +174,8 @@ function barClass(value: number): string {
 }
 
 .stat-value {
-  font-size: 11px;
-  width: 24px;
+  font-size: 13px;
+  width: 28px;
   text-align: right;
   color: #ccc;
 }
