@@ -112,6 +112,7 @@ function cooldownRemaining(slot: InventorySlot): string {
   border: 2px solid #333;
   border-radius: 12px;
   width: 90%;
+  max-width: 600px;
   max-height: 70%;
   overflow-y: auto;
   padding: 16px;

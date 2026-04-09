@@ -12,8 +12,8 @@ const SPAWN_INTERVAL_BASE = 800
 const ITEM_SPEED_BASE = 2
 const PLAYER_SPEED = 8
 const CATCH_RADIUS = 30
-const AREA_WIDTH = 500
-const AREA_HEIGHT = 450
+const AREA_WIDTH = 620
+const AREA_HEIGHT = 480
 
 interface FallingItem {
   id: number
@@ -245,7 +245,7 @@ onUnmounted(() => {
   border: 2px solid #FFD700;
   border-radius: 12px;
   width: 95%;
-  max-width: 560px;
+  max-width: 700px;
   padding: 12px;
 }
 

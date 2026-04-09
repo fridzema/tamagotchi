@@ -133,7 +133,7 @@ const stageLabel = computed(() => {
   position: absolute;
   bottom: 0;
   width: 100%;
-  height: 50px;
+  height: 60px;
   background: linear-gradient(180deg, #2d5016 0%, #1a3a0a 100%);
   border-top: 2px solid #3d6b1e;
 }

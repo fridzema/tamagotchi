@@ -455,28 +455,19 @@ function handleEchoComplete(rounds: number) {
 
 body {
   font-family: 'Courier New', monospace;
-  background: #0a0a1a;
+  background: #16213e;
   color: #eee;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
 }
 
 #game {
   width: 100%;
-  max-width: 800px;
   min-height: 100vh;
   background: #16213e;
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-@media (max-width: 500px) {
-  #game {
-    max-width: 100%;
-  }
 }
 
 

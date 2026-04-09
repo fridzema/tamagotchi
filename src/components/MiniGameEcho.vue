@@ -167,7 +167,7 @@ const coinsEarned = computed(() => {
   border: 2px solid #FFD700;
   border-radius: 12px;
   width: 95%;
-  max-width: 500px;
+  max-width: 600px;
   padding: 12px;
 }
 
@@ -216,7 +216,7 @@ const coinsEarned = computed(() => {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding: 16px;
-  max-width: 360px;
+  max-width: 400px;
   margin: 0 auto;
 }
 

@@ -318,26 +318,26 @@ const sunRays = computed(() =>
 <style scoped>
 .pet-sprite {
   position: relative;
-  width: 220px;
-  height: 220px;
+  width: 280px;
+  height: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .sprite {
-  width: 200px;
-  height: 200px;
+  width: 260px;
+  height: 260px;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
   .pet-sprite {
-    width: 160px;
-    height: 160px;
+    width: 180px;
+    height: 180px;
   }
   .sprite {
-    width: 140px;
-    height: 140px;
+    width: 160px;
+    height: 160px;
   }
 }
 

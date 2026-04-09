@@ -98,6 +98,7 @@ const filteredItems = computed(() =>
   border: 2px solid #333;
   border-radius: 12px;
   width: 90%;
+  max-width: 700px;
   max-height: 80%;
   overflow-y: auto;
   padding: 16px;

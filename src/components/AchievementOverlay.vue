@@ -51,7 +51,7 @@ defineEmits<{ close: [] }>()
 
 <style scoped>
 .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; display: flex; align-items: center; justify-content: center; }
-.ach-panel { background: #1a1a2e; border: 2px solid #333; border-radius: 12px; width: 90%; max-height: 80%; overflow-y: auto; padding: 16px; }
+.ach-panel { background: #1a1a2e; border: 2px solid #333; border-radius: 12px; width: 90%; max-width: 600px; max-height: 80%; overflow-y: auto; padding: 16px; }
 .ach-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .ach-header h2 { font-size: 18px; color: #FFD700; }
 .close-btn { background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; }
