@@ -411,13 +411,16 @@ function handleEchoComplete(rounds: number) {
       <div v-if="showMiniGameSelect" class="overlay" @click.self="showMiniGameSelect = false">
         <div class="mini-select-panel">
           <h2>Choose a Game</h2>
+          <p class="energy-cost">⚡ Costs 5 energy (you have {{ Math.round(store.game.stats.energy) }})</p>
           <button class="game-option" @click="startMiniGame('snackRain')">
             🌧️ Snack Rain
             <span class="game-desc">Catch falling food!</span>
+            <span v-if="store.game.highScores.snackRain > 0" class="game-desc">Best: {{ store.game.highScores.snackRain }} pts</span>
           </button>
           <button class="game-option" @click="startMiniGame('echo')">
             🔔 Echo
             <span class="game-desc">Repeat the pattern!</span>
+            <span v-if="store.game.highScores.echo > 0" class="game-desc">Best: round {{ store.game.highScores.echo }}</span>
           </button>
           <button class="cancel-btn" @click="showMiniGameSelect = false">Cancel</button>
         </div>
@@ -576,7 +579,13 @@ html {
 .mini-select-panel h2 {
   color: #FFD700;
   font-size: 18px;
-  margin-bottom: 16px;
+  margin-bottom: 4px;
+}
+
+.energy-cost {
+  color: #6BCB77;
+  font-size: 12px;
+  margin-bottom: 12px;
 }
 
 .game-option {
